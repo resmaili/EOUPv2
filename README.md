@@ -64,7 +64,7 @@ A good habit to build as a Python programmer is working in environments. I like 
 For reference, the syntax for making an environment is:
 
 ```bash
-conda create --name <my env>
+conda env create --name <my env>
 ```
 
 Where ```<my env>``` is the name of the new environment. To switch into the environment (using the directory analogy, it's like double clicking and entering a folder), you would type:
@@ -85,7 +85,7 @@ Where the ```<package name>``` is what you are trying to install (e.g., Numpy). 
 
 ```bash
 cd to/directory/with/eoupv2
-conda create --file environment.yml
+conda env create --file environment.yml
 ```
 Where ```cd``` stands for change directory and ```to/directory/with/eoupv2``` needs to be replaced with where your code directory is on your computer. If you are not in the correct directory, you will get an error because conda will not be able to locate where the ```environment.yml``` file is.
 
