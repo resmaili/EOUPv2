@@ -17,24 +17,27 @@ def main(cmap, width, height):
 
     # Combine files across the time dimension and calculate the daily average
     combined_ds = xr.concat(df, dim='time')
-    daily_average_tpw = combined_ds['TPW'].mean(dim='time')
+    daily_average_tpw = combined_ds['TPW'] \
+      .mean(dim='time')
 
     # Interpolate any missing values
-    daily_average_tpw_filled = daily_average_tpw.interpolate_na(\
+    daily_average_tpw_filled = daily_average_tpw.interpolate_na( \
       dim='lat', method='nearest')
-    daily_average_tpw_filled = daily_average_tpw_filled.interpolate_na(\
-      dim='lon', method='nearest')
+    daily_average_tpw_filled = daily_average_tpw_filled \
+      .interpolate_na(dim='lon', method='nearest')
 
     # Extract time for filename
     time_str = combined_ds.time_coverage_start[0:10]
-    output_file = Path("./") / f"Blended-Hydro-{time_str}-{cmap}-{width}x{height}.png"
+    output_file = Path("./") \
+      / f"Blended-Hydro-{time_str}-{cmap}-{width}x{height}.png"
 
     # Generate and save plot
     plt.figure(figsize=[width, height])
     ax = plt.axes(projection=ccrs.PlateCarree())
-    ax.coastlines(resolution='50m', color="white", linewidth=0.5)
+    ax.coastlines(resolution='50m', color="white", \
+      linewidth=0.5)
     plt.pcolormesh(daily_average_tpw.lon, daily_average_tpw.lat, \
-        daily_average_tpw_filled, cmap=cmap, vmin=1, vmax=65)
+      daily_average_tpw_filled, cmap=cmap, vmin=1, vmax=65)
     plt.savefig(output_file, bbox_inches='tight', pad_inches=0)
     plt.close()
 
